@@ -13,6 +13,21 @@ export class ProductController{
     private productService = new ProductService;
 
     list = async (req:Request, res: Response, next: NextFunction) => {
-        
+        try {
+            const products = await this.productService.listAll();
+            return res.status(200).json(products);
+        } catch (error:unknown) {
+            next(error)
+        }
+    }
+
+    create = async (req:Request, res:Response, next: NextFunction) => {
+        try {
+            const {name, quantity, price} = req.body;
+            const newProduct = this.productService.create({name, quantity, price});
+            return res.status(201).json(newProduct);
+        } catch (error:unknown) {
+            next(error)
+        }
     }
 }
