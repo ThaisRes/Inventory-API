@@ -14,4 +14,4 @@ AppDataSource.initialize().then(() => {
   app.listen(port, () => {
       console.log(`Servidor rodando em http://localhost:${port}`);
   });
-}).catch((error) => console.log(""))
+}).catch((error) => console.log(error))
