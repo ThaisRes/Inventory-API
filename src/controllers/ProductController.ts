@@ -24,7 +24,7 @@ export class ProductController{
     create = async (req:Request, res:Response, next: NextFunction) => {
         try {
             const {name, quantity, price} = req.body;
-            const newProduct = this.productService.create({name, quantity, price});
+            const newProduct = await this.productService.create({name, quantity, price});
             return res.status(201).json(newProduct);
         } catch (error:unknown) {
             next(error)

@@ -21,11 +21,11 @@ export class Product{
     @IsString({message:"O nome deve ser um texto"})
     name!: string;
 
-    @Column({type:"number", default: 0})
+    @Column({type:"int", default: 0})
     @IsNotEmpty({message: "A quantidade do produto é obrigatória"})
     quantity!:number;
 
-    @Column()
-    price!:number;  //float??
+    @Column("decimal", { precision: 10, scale: 2 })
+    price!:number;
 
 }
