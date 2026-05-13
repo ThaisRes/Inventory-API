@@ -30,3 +30,7 @@ Content-Type: application/json
 {
     "quantity": 15
 }
+
+###
+
+DELETE http://localhost:3000/api/products/2

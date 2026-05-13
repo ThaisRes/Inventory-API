@@ -21,9 +21,7 @@ export class ProductService {
         const exists = await this.productRepository.findOneBy({
             name: productData.name
         });
-        if(exists){
-            throw new Error("Esse produto já está no banco.")
-        }
+        if(exists){throw new Error("Esse produto já está no banco.")}
         return await this.productRepository.save({...productData})
     }
 
@@ -38,7 +36,9 @@ export class ProductService {
         return await this.productRepository.save(product);
     }
 
-    delete = async() => {
-
+    delete = async(id: number) => {
+        const product = await this.productRepository.findOneBy({id});
+        if(!product){throw new Error("Produto não encontrado.")};
+        return await this.productRepository.delete(id);
     }
 }

@@ -44,4 +44,16 @@ export class ProductController{
             next(error)
         }
     }
+
+    delete = async (req:Request, res:Response, next:NextFunction) => {
+        try {
+            const id = Number(req.params.id);
+            if(isNaN(id)){throw new Error("Id inválido.")};
+
+            await this.productService.delete(id);
+            return res.status(204).send();
+        } catch (error:unknown) {
+            next(error);
+        }
+    }
 }
