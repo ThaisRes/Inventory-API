@@ -4,6 +4,10 @@ Crie o arquivo src/services/ProductService.ts. É aqui que a mágica do banco ac
 Implemente dois métodos usando o getRepository(Product):
 create(): Deve receber os dados, preparar o objeto e salvar no banco.
 listAll(): Deve buscar e retornar todos os produtos cadastrados.
+update
+delete
+
+id, name, quantity, price
 */
 
 import { AppDataSource } from "../data-source";
@@ -25,5 +29,16 @@ export class ProductService {
 
     listAll = async() => {
         return await this.productRepository.find();
+    }
+
+    update = async(id: number, data: Partial<Product>) => {
+        const product = await this.productRepository.findOneBy({id});
+        if(!product){throw new Error("Produto não encontrado.")};
+        this.productRepository.merge(product, data);
+        return await this.productRepository.save(product);
+    }
+
+    delete = async() => {
+
     }
 }

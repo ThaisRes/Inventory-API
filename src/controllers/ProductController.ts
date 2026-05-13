@@ -4,6 +4,8 @@ Crie o arquivo src/controllers/ProductController.ts. Ele é a ponte entre a inte
 Implemente:
 create: Captura o req.body, chama o service e responde com status 201.
 list: Chama o service e responde com a lista de produtos e status 200.
+update
+delete
 */
 
 import { Request,  Response, NextFunction } from "express";
@@ -27,6 +29,18 @@ export class ProductController{
             const newProduct = await this.productService.create({name, quantity, price});
             return res.status(201).json(newProduct);
         } catch (error:unknown) {
+            next(error)
+        }
+    }
+
+    update = async (req:Request, res:Response, next: NextFunction) => {
+        try {
+            const id = Number(req.params.id);
+            if(isNaN(id)){throw new Error("Id inválido")};
+
+            const productUpdated = await this.productService.update(id, req.body);
+            return res.status(200).json(productUpdated);
+        } catch (error: unknown) {
             next(error)
         }
     }

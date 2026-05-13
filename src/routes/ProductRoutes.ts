@@ -14,5 +14,6 @@ const productController = new ProductController();
 
 router.get("/", productController.list);
 router.post("/", productController.create);
+router.patch("/:id", productController.update);
 
 export const productRoutes = router;
