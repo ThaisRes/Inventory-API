@@ -10,11 +10,23 @@ delete
 id, name, quantity, price
 */
 
+import { validate } from "class-validator";
 import { AppDataSource } from "../data-source";
 import { Product } from "../entities/Products";
+import { BadRequestError, NotFoundError } from "../helpers/apiError";
+import { formatErrors } from "../helpers/formatErrors";
 
 export class ProductService {
     private productRepository = AppDataSource.getRepository(Product);
+
+    validateSchema = async(data:Partial<Product>, partial = false) => {
+        const temp = this.productRepository.create(data);
+        const errors = await validate(temp, {skipMissingProperties: partial});
+        if(errors.length > 0) {
+            const formattedErrors = formatErrors(errors);
+            throw new BadRequestError("Falha de validação", formattedErrors);
+        }
+    };
 
     //name:string, quantity:number, price:number
     create = async(productData: Partial<Product>) => {
@@ -31,14 +43,14 @@ export class ProductService {
 
     update = async(id: number, data: Partial<Product>) => {
         const product = await this.productRepository.findOneBy({id});
-        if(!product){throw new Error("Produto não encontrado.")};
+        if(!product){throw new NotFoundError("Produto não encontrado.")};
         this.productRepository.merge(product, data);
         return await this.productRepository.save(product);
     }
 
     delete = async(id: number) => {
         const product = await this.productRepository.findOneBy({id});
-        if(!product){throw new Error("Produto não encontrado.")};
+        if(!product){throw new NotFoundError("Produto não encontrado.")};
         return await this.productRepository.delete(id);
     }
 }

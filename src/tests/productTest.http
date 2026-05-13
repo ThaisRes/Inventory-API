@@ -34,3 +34,35 @@ Content-Type: application/json
 ###
 
 DELETE http://localhost:3000/api/products/2
+
+###
+
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+    "quantity": 35,
+    "price": 59.9
+}
+
+###
+
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+    "name": "mouse techlog A52",
+    "quantity": 35,
+    "price": "maria"
+}
+
+###
+
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+    "name": "mouse techlog A53",
+    "price": 59.9
+}
+
