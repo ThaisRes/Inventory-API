@@ -39,6 +39,7 @@ export class ProductController{
             const id = Number(req.params.id);
             if(isNaN(id)){throw new Error("Id inválido")};
 
+            await this.productService.validateSchema(req.body, true);
             const productUpdated = await this.productService.update(id, req.body);
             return res.status(200).json(productUpdated);
         } catch (error: unknown) {

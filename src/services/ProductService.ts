@@ -24,6 +24,7 @@ export class ProductService {
         const errors = await validate(temp, {skipMissingProperties: partial});
         if(errors.length > 0) {
             const formattedErrors = formatErrors(errors);
+            //console.log(formattedErrors);
             throw new BadRequestError("Falha de validação", formattedErrors);
         }
     };

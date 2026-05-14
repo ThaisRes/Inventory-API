@@ -17,6 +17,6 @@ export class NotFoundError extends ApiError {
 
 export class BadRequestError extends ApiError {
     constructor (message: string, errors?:unknown){
-        super(message, 400)
+        super(message, 400, errors)
     }
 }
